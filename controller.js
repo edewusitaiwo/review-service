@@ -254,7 +254,8 @@ export const getHighestRatedProducts = catchAsync(async (req, res, next) => {
         const product = response.data.data.product;
 
         return {
-          productId: item._id,
+          _id: item._id,
+          images: product.images,
           name: product.name,
           averageRating: Number(item.averageRating.toFixed(1)),
           reviewCount: item.reviewCount,

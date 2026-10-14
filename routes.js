@@ -18,9 +18,7 @@ router.route('/').get(getReviews).post(protect, createReview);
 
 router.route('/admin/dashboard').get(protect, getReviewDashboardStats);
 
-router
-  .route('/admin/highest-rated-products')
-  .get(protect, getHighestRatedProducts);
+router.route('/admin/highest-rated-products').get(getHighestRatedProducts);
 
 router.route('/product/:productId').get(getProductReviews);
 
