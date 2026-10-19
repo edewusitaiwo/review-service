@@ -68,7 +68,8 @@ export const createReview = catchAsync(async (req, res, next) => {
 export const getReviews = catchAsync(async (req, res, next) => {
   let reviews = await Review.find()
     .populate('user', 'name avatar')
-    .populate('product', '_id name');
+    .populate('product', '_id name')
+    .sort('-createdAt');
 
   const features = new APIFeatures(reviews, req.query).filter().sort();
 

@@ -21,12 +21,6 @@ app.use(compression());
 
 app.use('/api/v1/reviews', reviewRouter);
 
-const limiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 100,
-});
-app.use(limiter);
-
 app.use(globalErrorHandler);
 
 app.get('/', (req, res) => {
